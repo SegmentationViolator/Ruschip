@@ -1,8 +1,49 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta content="width=device-width,initial-scale=1" name=viewport><meta content=#815BA4 name=theme-color><link href=/icon-e145861354b165b0.png integrity=sha384-e+9vGlRkeStbkN4fW+qhqnSti0bB8dY2l0dNKKsPY/o/O4MtafUJC0Q8jkfnHHAY rel=icon><script type=module>import init, * as bindings from '/ruschip-a697b85bf3a279a.js';
-const wasm = await init({ module_or_path: '/ruschip-a697b85bf3a279a_bg.wasm' });
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#815BA4" />
+
+        <link rel="icon" href="/icon-e145861354b165b0.png" integrity="sha384-e+9vGlRkeStbkN4fW+qhqnSti0bB8dY2l0dNKKsPY/o/O4MtafUJC0Q8jkfnHHAY"/>
+        
+<script type="module">
+import init, * as bindings from '/ruschip-f9b4db535f1453c2.js';
+const wasm = await init({ module_or_path: '/ruschip-f9b4db535f1453c2_bg.wasm' });
 
 
 window.wasmBindings = bindings;
 
 
-dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));</script><style>html,body,#ruschip-canvas{width:100%;height:100%;margin:0}body{background:#1c1c1c;margin:0;padding:0;overflow:hidden}#ruschip-canvas{outline:none;display:block}</style><title>Ruschip</title><link crossorigin href=/ruschip-a697b85bf3a279a.js integrity=sha384-ktjRF+/RC5/NgPAPlFhgNifuQbbbS/fea+QvNie326iRbdRr+cYAxHO/O/TcPa00 rel=modulepreload><link as=fetch crossorigin href=/ruschip-a697b85bf3a279a_bg.wasm integrity=sha384-CrcNt4a/RyxpoYBzZcGakv9J+7zkNik7+Y0kI1u1kSivLsfJg7lWQXsfdE4HyEro rel=preload type=application/wasm></head><body><canvas id=ruschip-canvas tabindex=0>Ruschip requires a browser with canvas support.</canvas></body></html>
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+
+        <style>
+            html,
+            body,
+            #ruschip-canvas {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+            }
+
+            body {
+                margin: 0;
+                padding: 0;
+                overflow: hidden;
+                background: #1C1C1C;
+            }
+
+            #ruschip-canvas {
+                display: block;
+                outline: none;
+            }
+        </style>
+
+        <title>Ruschip</title>
+    <link rel="modulepreload" href="/ruschip-f9b4db535f1453c2.js" crossorigin="anonymous" integrity="sha384-ktjRF+/RC5/NgPAPlFhgNifuQbbbS/fea+QvNie326iRbdRr+cYAxHO/O/TcPa00"><link rel="preload" href="/ruschip-f9b4db535f1453c2_bg.wasm" crossorigin="anonymous" integrity="sha384-1XmWc0x1/8o3bC0CNI8GdMbkEL2vyBNZoG/BVTkzZJy2BLn3bsDi/2cKupuBXrTV" as="fetch" type="application/wasm"></head>
+    <body>
+        <canvas id="ruschip-canvas" tabindex="0">Ruschip requires a browser with canvas support.</canvas>
+    </body>
+</html>
