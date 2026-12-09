@@ -96,7 +96,7 @@ impl Backend {
                     (colliding_rows > 0) as u8
                 } else {
                     colliding_rows as u8
-                }
+                };
             }
 
             0xF if instruction.operand_nn() == 0x29 => 'block: {
@@ -135,14 +135,13 @@ impl Backend {
             }
 
             0xF if instruction.operand_nn() == 0x75 => {
-                let registers = &self.inner.registers.general[..=instruction.operand_x() as usize];
-                persistent_storage.copy_from_slice(registers);
+                let x = instruction.operand_x() as usize;
+                persistent_storage[..=x].copy_from_slice(&self.inner.registers.general[..=x]);
             }
 
             0xF if instruction.operand_nn() == 0x85 => {
-                let registers =
-                    &mut self.inner.registers.general[..=instruction.operand_x() as usize];
-                registers.copy_from_slice(&persistent_storage);
+                let x = instruction.operand_x() as usize;
+                self.inner.registers.general[..=x].copy_from_slice(&persistent_storage[..=x]);
             }
 
             _ => {

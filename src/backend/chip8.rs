@@ -221,12 +221,13 @@ impl Backend {
             0xA => self.registers.address = instruction.operand_nnn(),
 
             0xB => {
-                self.index = if self.options.quirky_jump {
-                    self.registers.general[instruction.operand_x() as usize] as usize
-                        + instruction.operand_nnn() as usize
+                let register = if self.options.quirky_jump {
+                    instruction.operand_x() as usize
                 } else {
-                    self.registers.general[0] as usize + instruction.operand_nnn() as usize
-                }
+                    0
+                };
+
+                self.index = self.registers.general[register] as usize + instruction.operand_nnn() as usize;
             }
 
             0xC => {
@@ -260,13 +261,7 @@ impl Backend {
 
             0xE => match instruction.operand_nn() {
                 0x9E => {
-                    let key = self.registers.general[instruction.operand_x() as usize] as usize;
-                    if key >= keypad_state::KEY_COUNT {
-                        return Err(super::BackendError {
-                            instruction: Some((index, Some(instruction))),
-                            kind: super::BackendErrorKind::UnrecognizedKey,
-                        });
-                    }
+                    let key = self.registers.general[instruction.operand_x() as usize] as usize & 0x0F;
 
                     if keypad_state.down(key) {
                         self.index += mem::size_of::<super::Instruction>();
@@ -274,13 +269,7 @@ impl Backend {
                 }
 
                 0xA1 => {
-                    let key = self.registers.general[instruction.operand_x() as usize] as usize;
-                    if key >= keypad_state::KEY_COUNT {
-                        return Err(super::BackendError {
-                            instruction: Some((index, Some(instruction))),
-                            kind: super::BackendErrorKind::UnrecognizedKey,
-                        });
-                    }
+                    let key = self.registers.general[instruction.operand_x() as usize] as usize & 0x0F;
 
                     if !keypad_state.down(key) {
                         self.index += mem::size_of::<super::Instruction>();

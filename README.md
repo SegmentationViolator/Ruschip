@@ -16,12 +16,12 @@
 
 ### CHIP-8
 
-- Runs @ ~700 instructions per second
+- Runs @ ~1200 instructions per second
 - Stack allows at most 12 elements
 
 ### SUPER-CHIP
 
-- Runs @ ~700 instructions per second
+- Runs @ ~1200 instructions per second
 - Stack allows at most 12 elements
 - Starts in 64×32 low-resolution mode
 - Clears display on mode change

@@ -113,10 +113,7 @@ impl eframe::App for App {
             .floor()
             .max(1.0);
 
-        let size = egui::vec2(
-            resolution[0] as f32 * scale,
-            resolution[1] as f32 * scale,
-        );
+        let size = egui::vec2(resolution[0] as f32 * scale, resolution[1] as f32 * scale);
 
         ui.painter()
             .rect_filled(ui.max_rect(), 0.0, self.frontend.colors.inactive);

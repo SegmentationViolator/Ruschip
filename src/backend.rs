@@ -28,7 +28,7 @@ pub use instruction::Instruction;
 pub use superchip::FONT_SIZE as MAX_FONT_SIZE;
 
 pub const REGISTER_COUNT: usize = 16;
-pub const TICK_RATE: f64 = 700.;
+pub const TICK_RATE: f64 = 1200.;
 const TIMER_RATE: f64 = 60.;
 
 pub enum Backend {
