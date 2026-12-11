@@ -21,8 +21,6 @@
 
 ### SUPER-CHIP
 
-- Runs @ ~1200 instructions per second
-- Stack allows at most 12 elements
 - Starts in 64×32 low-resolution mode
 - Clears display on mode change
 - Supports `FX75` and `FX85` persistent register storage via file-backed storage on native platforms and browser local storage on the web
